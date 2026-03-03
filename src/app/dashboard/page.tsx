@@ -1,0 +1,8 @@
+'use client';
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+export default function Dashboard() {
+  const router = useRouter();
+  useEffect(() => { if (!localStorage.getItem('auth_token')) router.push('/auth'); }, [router]);
+  return (<main className="min-h-screen bg-slate-950 text-slate-50 p-8"><div className="max-w-5xl mx-auto"><h1 className="text-3xl font-bold mb-2">HeirHarmony</h1><p className="text-slate-400 mb-8">Decision platform that settles inherited property disputes by modeling rent-vs-sell financial scenarios and matching co-</p><div className="grid grid-cols-1 md:grid-cols-3 gap-6"><div key={0} className="bg-slate-800 rounded-xl p-6"><h3 className="font-semibold text-slate-200 mb-2">Rent-vs-Sell Financial Simulator with real-time tax implication calculations including stepped-up basis adjustments, capital gains projections, and depreciation recapture modeling</h3><p className="text-slate-400 text-sm">Feature active</p></div><div key={1} className="bg-slate-800 rounded-xl p-6"><h3 className="font-semibold text-slate-200 mb-2">Mortgage Buyout Equity Calculator with cash-flow modeling, refinancing scenario comparisons, and fair payment schedule generation based on ownership percentages</h3><p className="text-slate-400 text-sm">Feature active</p></div><div key={2} className="bg-slate-800 rounded-xl p-6"><h3 className="font-semibold text-slate-200 mb-2">Anonymous Ranked-Choice Voting System with vote-weighting algorithms tied to deed ownership percentages and blind voting mode to reduce family bias</h3><p className="text-slate-400 text-sm">Feature active</p></div></div></div></main>);
+}
